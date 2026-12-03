@@ -20,6 +20,10 @@ def main() -> None:
     print("Extracted", len(payments), "payments and", len(targets), "target rows")
 
     summary = summarise_by_store_month(clean_payments(payments))
+    
+    print(summary.to_string(index=False))
+    print(clean_targets(targets).to_string(index=False))
+
     report = add_targets(summary, clean_targets(targets))
     print(report.to_string(index=False))
 
