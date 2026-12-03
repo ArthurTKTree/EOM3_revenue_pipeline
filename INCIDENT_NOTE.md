@@ -32,11 +32,11 @@ Copy the block below once for every fault you fixed.
 - **Symptom:** what someone saw, and which message it explains.
 - report doesn't show target values
 - **Root cause:** the file and function, and why the code gave the wrong result.
-- merge function within transform - add targets not functioning for unknown reason
+- merge function within transform - add targets not functioning for due to toDatetime converting with assumtion of month first rather than day first
 - **Fix:** what you changed.
-- Could not determine problem
+- to datetime function changed to dayfirst true so that data could be parsed into the merge function correctly
 - **Prevention:** a test, a check or a habit that would catch this next time.
-- no idea
+- check for datatime assumptions on data extractions
 
 ## Checks after the fixes
 

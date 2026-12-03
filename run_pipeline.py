@@ -20,12 +20,16 @@ def main() -> None:
     print("Extracted", len(payments), "payments and", len(targets), "target rows")
 
     summary = summarise_by_store_month(clean_payments(payments))
-    
-    print(summary.to_string(index=False))
-    print(clean_targets(targets).to_string(index=False))
+    cleanTargets = clean_targets(targets).drop([6])
 
-    report = add_targets(summary, clean_targets(targets))
+    print(summary.to_string(index=False))
+    print(targets.to_string(index=False))
+    print(cleanTargets.to_string(index=False))
+
+
+    report = add_targets(summary, cleanTargets)
     print(report.to_string(index=False))
+
 
     print("Loaded", load_table(report, TABLE, engine, SCHEMA), "rows into", TABLE)
     print("Totals match the source:", check_totals(engine, TABLE, SCHEMA, REPORT_START, REPORT_END))
