@@ -65,6 +65,7 @@ def test_add_targets_works_out_the_percentage():
 def todo_test_clean_targets_reads_dates_day_first():
     """Finance writes dates as dd/mm/yyyy: 01/03/2007 is 1 March 2007."""
     targets = clean_targets(make_targets(["Store 1"], ["01/03/2007"]))
+    assert targets['month'] == '2007-03-01'
     pytest.fail("Write your assert, then delete this line")
 
 
